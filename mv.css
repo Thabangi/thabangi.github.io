@@ -1,0 +1,296 @@
+/* ---- Basic page styles ---- */
+/*bg vid---*/
+.hero-video {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(60%);
+}
+
+.hero-text {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+
+.hero-text h2 {
+  font-size: 3em;
+  animation: fadeInDown 1.5s ease-in-out;
+}
+
+.hero-text p {
+  font-size: 1.5em;
+  animation: fadeInUp 1.5s ease-in-out;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/*end of bg vid---*/
+:root {
+  --bg1: #0f0c29;
+  --bg2: #302b63;
+  --bg3: #24243e;
+  --muted: #cfcfe3;
+}
+
+* { box-sizing: border-box; }
+html,body { height: 100%; margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+
+body {
+  background: linear-gradient(90deg, var(--bg1), var(--bg2), var(--bg3));
+  color: white;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  align-items: center;
+}
+
+/* header */
+header {
+  text-align: center;
+  padding: 36px 20px 12px;
+  width: 100%;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 2.4rem;
+  letter-spacing: 2px;
+  text-transform: lowercase;
+  opacity: 0.95;
+}
+
+.tagline {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInSlide 1.2s ease-out 0.6s forwards;
+}
+
+/* tag animation */
+@keyframes fadeInSlide {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Logo animation area ---- */
+.logo-animation {
+  position: relative;
+  width: min(920px, 92%);
+  height: 140px;
+  margin: 18px auto 30px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent);
+  border-radius: 14px;
+  overflow: visible;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  cursor: pointer;
+  padding-top: 10px;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.5);
+}
+
+/* Car */
+.car {
+  position: absolute;
+  top: 14px;
+  left: -80px;           /* starting off-screen */
+  font-size: 2.2rem;
+  will-change: left, opacity;
+  pointer-events: none;
+}
+
+/* Letters container (centered below car) */
+.letters {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  font-size: 2rem;
+  letter-spacing: 0.6ch;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  pointer-events: none;
+}
+
+/* each letter enters from above */
+.letter {
+  opacity: 0;
+  transform: translateY(-40px);
+  display: inline-block;
+  animation: drop 0.45s ease-out forwards;
+}
+
+/* drop animation */
+@keyframes drop {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* drive animation will be applied dynamically via JS as inline style,
+   but these named keys are provided for clarity if used in CSS:
+*/
+@keyframes drive {
+  0%   { left: -80px; }
+  100% { left: calc(92%); } /* final off to the right; JS sets inline anim for precise timing */
+}
+
+/* fade out */
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+/* content sections */
+main { width: min(1100px, 96%); max-width: 1100px; flex: 1; }
+.about, .videos {
+  background: rgba(255,255,255,0.02);
+  margin: 12px auto;
+  padding: 20px;
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.about p { max-width: 880px; margin: 0 auto; line-height: 1.6; color: #e8e8f0; }
+
+.video iframe { max-width: 100%; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+
+/* footer */
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 16px 8px;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+}
+#about {
+  padding: 40px;
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+  color: white;
+}
+
+#about h2 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  animation: fadeIn 1s ease forwards;
+}
+
+.fade-line {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeInUp 1s ease forwards;
+}
+
+.fade-line:nth-child(2) { animation-delay: 0.5s; }
+.fade-line:nth-child(3) { animation-delay: 1s; }
+.fade-line:nth-child(4) { animation-delay: 1.5s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/*vid 1*/
+.videos {
+  padding: 3rem 1rem;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+}
+
+.video-section-title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.video-card {
+  max-width: 900px;
+  margin: auto;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 ratio */
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-title {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+}
+
+.video-description {
+  font-size: 1rem;
+  color: #ddd;
+  max-width: 700px;
+  margin: 0.5rem auto 0;
+}
+/*vid2*/
+
+.typing {
+  font-size: 1.1rem;
+  font-family: 'Courier New', monospace;
+  white-space: pre-wrap;
+  border-right: 3px solid #fff;
+  overflow: hidden;
+  width: 0;
+  animation: blink 0.7s infinite;
+  margin-top: 10px;
+}
+
+@keyframes blink {
+  0%, 50% { border-color: transparent; }
+  51%, 100% { border-color: white; }
+}
